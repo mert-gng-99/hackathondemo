@@ -75,7 +75,7 @@ Per-epoch feature vector shape: `(n_channels * (len(EEG_BANDS) + len(STATS)),)` 
 
 - [ ] **Step 1: Write the fixture-builder script**
 
-Create `/Users/mertgungor/Desktop/hackathon/tests/fixtures/build_eeg_fixture.py`:
+Create `~/Desktop/hackathon/tests/fixtures/build_eeg_fixture.py`:
 ```python
 """Generate a deterministic synthetic MNE Raw fixture for EEG pipeline tests.
 
@@ -136,7 +136,7 @@ if __name__ == "__main__":
 - [ ] **Step 2: Run the script to generate the .fif**
 
 ```bash
-cd /Users/mertgungor/Desktop/hackathon
+cd ~/Desktop/hackathon
 source .venv312/bin/activate
 python tests/fixtures/build_eeg_fixture.py
 ```
@@ -179,7 +179,7 @@ git commit -m "test(eeg): add deterministic synthetic Raw fixture (5 ch, 256 Hz,
 
 - [ ] **Step 1: Write the failing tests**
 
-Create `/Users/mertgungor/Desktop/hackathon/tests/pipelines/test_eeg_pipeline.py`:
+Create `~/Desktop/hackathon/tests/pipelines/test_eeg_pipeline.py`:
 ```python
 """Unit + integration tests for the EEG pipeline."""
 from __future__ import annotations
@@ -232,7 +232,7 @@ Expected: collection failure on `from src.pipelines.eeg_pipeline import is_valid
 
 - [ ] **Step 3: Write the implementation**
 
-Create `/Users/mertgungor/Desktop/hackathon/src/pipelines/eeg_pipeline.py`:
+Create `~/Desktop/hackathon/src/pipelines/eeg_pipeline.py`:
 ```python
 """EEG (electroencephalography) pipeline.
 
@@ -356,7 +356,7 @@ Expected: 4 FAILS with `cannot import name 'bandpass_filter'`.
 
 - [ ] **Step 3: Implement `bandpass_filter`**
 
-Append to `/Users/mertgungor/Desktop/hackathon/src/pipelines/eeg_pipeline.py`:
+Append to `~/Desktop/hackathon/src/pipelines/eeg_pipeline.py`:
 ```python
 import mne
 
@@ -1158,7 +1158,7 @@ git commit -m "feat(eeg): add run_pipeline orchestrator + CLI (FIF/EDF → Parqu
 
 - [ ] **Step 1: Update AGENTS.md §1 pipeline table**
 
-In `/Users/mertgungor/Desktop/hackathon/AGENTS.md`, find the pipeline table:
+In `~/Desktop/hackathon/AGENTS.md`, find the pipeline table:
 ```
 | Image (MRI / fMRI) | `src/pipelines/mri_pipeline.py` | ComBat Harmonization for site-level domain shift |
 | Signal (EEG) | `src/pipelines/eeg_pipeline.py` | MNE-Python + ICA for artifact removal |
@@ -1168,7 +1168,7 @@ The lines stay; nothing to change here — the EEG row already exists.
 
 - [ ] **Step 2: Update README Status table**
 
-In `/Users/mertgungor/Desktop/hackathon/README.md`, find:
+In `~/Desktop/hackathon/README.md`, find:
 ```
 | 2 | Signal (EEG) | `src/pipelines/eeg_pipeline.py` | Planned (MNE-Python + ICA) |
 ```
@@ -1205,7 +1205,7 @@ git commit -m "docs: mark EEG pipeline shipped; bump test count to 61"
 - [ ] **Step 1: Full test suite green**
 
 ```bash
-cd /Users/mertgungor/Desktop/hackathon
+cd ~/Desktop/hackathon
 source .venv312/bin/activate
 pytest -v --tb=short
 ```

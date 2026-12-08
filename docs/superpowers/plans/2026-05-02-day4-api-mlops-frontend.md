@@ -522,7 +522,7 @@ git commit -m "test: cross-pipeline smoke run for all three modalities"
 
 - [ ] **Step 1: Write `conftest.py` to isolate MLflow during tests**
 
-Create `/Users/mertgungor/Desktop/hackathon/conftest.py`:
+Create `~/Desktop/hackathon/conftest.py`:
 
 ```python
 """Repo-wide pytest fixtures.

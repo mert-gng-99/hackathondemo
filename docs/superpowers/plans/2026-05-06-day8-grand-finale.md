@@ -60,7 +60,7 @@ AGENTS.md                        # MODIFY — T5: §12 Multi-Modal Explainer + �
 - [ ] **Step 0**
 
 ```bash
-cd /Users/mertgungor/Desktop/hackathon
+cd ~/Desktop/hackathon
 source .venv312/bin/activate
 git status                      # Expect: clean tree
 git log --oneline -1            # Expect: 3c2d45f docs: Day-7 close-out…
@@ -81,7 +81,7 @@ If any of these fail, STOP.
 
 ### Step 1: Write the 3 failing tests (RED)
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/tests/llm/test_explainer.py`. Append at the bottom (after the existing `TestTemplateExplain` class):
+- [ ] Open `~/Desktop/hackathon/tests/llm/test_explainer.py`. Append at the bottom (after the existing `TestTemplateExplain` class):
 
 ```python
 class TestEEGTemplate:
@@ -155,7 +155,7 @@ Expected: 3 failed (`TypeError: explain() got an unexpected keyword argument 'mo
 
 ### Step 3: Modify `src/llm/explainer.py` (GREEN)
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/src/llm/explainer.py`. Find the existing `explain(payload: ExplainPayload) -> ExplainResult` definition. Modify it to accept `modality: str = "bbb"` AND make `payload` accept either the BBB shape or a generic dict.
+- [ ] Open `~/Desktop/hackathon/src/llm/explainer.py`. Find the existing `explain(payload: ExplainPayload) -> ExplainResult` definition. Modify it to accept `modality: str = "bbb"` AND make `payload` accept either the BBB shape or a generic dict.
 
 The cleanest refactor:
 
@@ -393,7 +393,7 @@ EOF
 
 ### Step 1: Add EEG/MRI explain schemas
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/src/api/schemas.py`. Append at the bottom:
+- [ ] Open `~/Desktop/hackathon/src/api/schemas.py`. Append at the bottom:
 
 ```python
 class EEGExplainRequest(BaseModel):
@@ -430,7 +430,7 @@ class MRIExplainResponse(BaseModel):
 
 ### Step 2: Write the 2 failing tests (RED)
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/tests/api/test_routes.py`. Append at the bottom:
+- [ ] Open `~/Desktop/hackathon/tests/api/test_routes.py`. Append at the bottom:
 
 ```python
 class TestExplainEEGRoute:
@@ -485,7 +485,7 @@ Expected: 2 failed with 404 (routes don't exist yet).
 
 ### Step 4: Implement (GREEN)
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/src/api/routes.py`. Add the new schema imports (alphabetical):
+- [ ] Open `~/Desktop/hackathon/src/api/routes.py`. Add the new schema imports (alphabetical):
 
 ```python
 from src.api.schemas import (
@@ -510,7 +510,7 @@ from src.api.schemas import (
 )
 ```
 
-- [ ] Append the 2 new routes at the END of `/Users/mertgungor/Desktop/hackathon/src/api/routes.py`:
+- [ ] Append the 2 new routes at the END of `~/Desktop/hackathon/src/api/routes.py`:
 
 ```python
 @explain_router.post("/eeg", response_model=EEGExplainResponse)
@@ -592,7 +592,7 @@ No new tests (UI-only).
 
 ### Step 1: After-result helper for EEG
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/src/frontend/app.py`. Find `_render_eeg_tab()`. After the existing pipeline-run result rendering (look for `_render_result(result)` or similar), add an expander block:
+- [ ] Open `~/Desktop/hackathon/src/frontend/app.py`. Find `_render_eeg_tab()`. After the existing pipeline-run result rendering (look for `_render_result(result)` or similar), add an expander block:
 
 ```python
     # Day-8 T1C: AI Assistant inline for EEG
@@ -739,7 +739,7 @@ EOF
 
 ### Step 1: Add schemas
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/src/api/schemas.py`. Append:
+- [ ] Open `~/Desktop/hackathon/src/api/schemas.py`. Append:
 
 ```python
 class MLflowRunSummary(BaseModel):
@@ -779,7 +779,7 @@ class RunDiffResponse(BaseModel):
 
 ### Step 2: Write 2 failing tests (RED)
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/tests/api/test_routes.py`. Append at the bottom:
+- [ ] Open `~/Desktop/hackathon/tests/api/test_routes.py`. Append at the bottom:
 
 ```python
 class TestExperimentsRoutes:
@@ -824,7 +824,7 @@ Expected: 2 failed with 404 (routes don't exist).
 
 ### Step 4: Implement routes (GREEN)
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/src/api/routes.py`. Add the new schemas to the import block (alphabetical):
+- [ ] Open `~/Desktop/hackathon/src/api/routes.py`. Add the new schemas to the import block (alphabetical):
 
 ```python
 from src.api.schemas import (
@@ -860,7 +860,7 @@ from src.api.schemas import (
 experiments_router = APIRouter(prefix="/experiments")
 ```
 
-- [ ] Append at the end of `/Users/mertgungor/Desktop/hackathon/src/api/routes.py`:
+- [ ] Append at the end of `~/Desktop/hackathon/src/api/routes.py`:
 
 ```python
 @experiments_router.get("/runs", response_model=MLflowRunsResponse)
@@ -955,7 +955,7 @@ def diff_runs(req: RunDiffRequest) -> RunDiffResponse:
     return RunDiffResponse(rows=rows)
 ```
 
-- [ ] Mount the new router. Open `/Users/mertgungor/Desktop/hackathon/src/api/main.py`. Update the import line and add the include:
+- [ ] Mount the new router. Open `~/Desktop/hackathon/src/api/main.py`. Update the import line and add the include:
 
 ```python
 from src.api.routes import (
@@ -1013,7 +1013,7 @@ No new tests (UI-only).
 
 ### Step 1: Extend tabs list
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/src/frontend/app.py`. Find the existing tabs declaration (currently 4-tab from Day-7 T3C — `BBB / EEG / MRI / AI Assistant` or with descriptive labels). Add a 5th tab "Experiments":
+- [ ] Open `~/Desktop/hackathon/src/frontend/app.py`. Find the existing tabs declaration (currently 4-tab from Day-7 T3C — `BBB / EEG / MRI / AI Assistant` or with descriptive labels). Add a 5th tab "Experiments":
 
 ```python
 bbb_tab, eeg_tab, mri_tab, assistant_tab, experiments_tab = st.tabs(
@@ -1188,9 +1188,9 @@ EOF
 mkdir -p tests/deploy
 ```
 
-- [ ] Create `/Users/mertgungor/Desktop/hackathon/tests/deploy/__init__.py` (empty).
+- [ ] Create `~/Desktop/hackathon/tests/deploy/__init__.py` (empty).
 
-- [ ] Create `/Users/mertgungor/Desktop/hackathon/tests/deploy/test_dockerfile_hf.py`:
+- [ ] Create `~/Desktop/hackathon/tests/deploy/test_dockerfile_hf.py`:
 
 ```python
 """Smoke test: Dockerfile.hf is well-formed and contains expected stages.
@@ -1258,7 +1258,7 @@ Actually expect: 1 failed (`test_dockerfile_exists_and_nonempty`) + 1 skipped. R
 
 ### Step 3: Create `Dockerfile.hf` (GREEN)
 
-- [ ] Create `/Users/mertgungor/Desktop/hackathon/Dockerfile.hf`:
+- [ ] Create `~/Desktop/hackathon/Dockerfile.hf`:
 
 ```dockerfile
 # NeuroBridge Enterprise — Hugging Face Spaces deployment image
@@ -1308,7 +1308,7 @@ EXPOSE 7860
 CMD ["supervisord", "-n", "-c", "/app/supervisord.conf"]
 ```
 
-- [ ] Create `/Users/mertgungor/Desktop/hackathon/supervisord.conf`:
+- [ ] Create `~/Desktop/hackathon/supervisord.conf`:
 
 ```ini
 [supervisord]
@@ -1342,7 +1342,7 @@ stderr_logfile_maxbytes=0
 
 ### Step 4: Update `.dockerignore`
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/.dockerignore` (create if missing). Ensure these are excluded:
+- [ ] Open `~/Desktop/hackathon/.dockerignore` (create if missing). Ensure these are excluded:
 
 ```
 .venv*/
@@ -1428,7 +1428,7 @@ No new tests.
 
 ### Step 1: Add HF YAML metadata + Executive Summary at the top
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/README.md`. Insert at the very top of the file (above any existing content):
+- [ ] Open `~/Desktop/hackathon/README.md`. Insert at the very top of the file (above any existing content):
 
 ```markdown
 ---
@@ -1542,7 +1542,7 @@ EOF
 
 ### Step 1: AGENTS.md — append §12, §13, §14
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/AGENTS.md`. Verify last section is currently §11. Append:
+- [ ] Open `~/Desktop/hackathon/AGENTS.md`. Verify last section is currently §11. Append:
 
 ```markdown
 ## 12. Multi-Modal Explainer (Day 8)

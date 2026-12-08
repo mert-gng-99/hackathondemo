@@ -48,7 +48,7 @@ README.md                        # MODIFY — T4: Day 7 row + curl recipe
 - [ ] **Step 0: Confirm clean baseline**
 
 ```bash
-cd /Users/mertgungor/Desktop/hackathon
+cd ~/Desktop/hackathon
 source .venv312/bin/activate
 git status                      # Expect: clean tree on main
 git log --oneline -1            # Expect: 09dd9c3 docs(spec): Day-7 final-5% design …
@@ -69,7 +69,7 @@ If any of these fail, STOP and resolve before proceeding.
 
 ### Step 1: Write the 2 failing tests (RED)
 
-- [ ] Append a new `TestTrainStatsMetadata` class at the end of `/Users/mertgungor/Desktop/hackathon/tests/models/test_bbb_model.py` (after `TestCalibrationMetadata`):
+- [ ] Append a new `TestTrainStatsMetadata` class at the end of `~/Desktop/hackathon/tests/models/test_bbb_model.py` (after `TestCalibrationMetadata`):
 
 ```python
 class TestTrainStatsMetadata:
@@ -109,7 +109,7 @@ Expected: **2 failed** with `AssertionError: hasattr(model, '_neurobridge_train_
 
 ### Step 3: Implement `_compute_train_stats` and wire into `train()` (GREEN)
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/src/models/bbb_model.py`. Add this private helper immediately above `def train(`:
+- [ ] Open `~/Desktop/hackathon/src/models/bbb_model.py`. Add this private helper immediately above `def train(`:
 
 ```python
 def _compute_train_stats(
@@ -214,7 +214,7 @@ EOF
 
 ### Step 1: Extend `BBBPredictResponse` schema
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/src/api/schemas.py`. Find the `BBBPredictResponse` class (it currently has `label`, `label_text`, `confidence`, `top_features`, `calibration`). Add two new optional fields:
+- [ ] Open `~/Desktop/hackathon/src/api/schemas.py`. Find the `BBBPredictResponse` class (it currently has `label`, `label_text`, `confidence`, `top_features`, `calibration`). Add two new optional fields:
 
 ```python
 class BBBPredictResponse(BaseModel):
@@ -243,7 +243,7 @@ class BBBPredictResponse(BaseModel):
 
 ### Step 2: Write the 2 failing tests (RED)
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/tests/api/test_routes.py`. Find the `TestBBBPredictRoute` class. Add two NEW test methods inside that class (place them after the existing `test_returns_200_with_prediction_and_attributions`):
+- [ ] Open `~/Desktop/hackathon/tests/api/test_routes.py`. Find the `TestBBBPredictRoute` class. Add two NEW test methods inside that class (place them after the existing `test_returns_200_with_prediction_and_attributions`):
 
 ```python
     def test_predict_response_includes_drift_z_and_rolling_n(
@@ -292,7 +292,7 @@ Expected: both **FAIL** — the deque doesn't exist yet (`AttributeError: module
 
 ### Step 4: Implement deque + drift helper + wire into `predict_bbb` (GREEN)
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/src/api/routes.py`. Add `from collections import deque` to the imports (alphabetical order):
+- [ ] Open `~/Desktop/hackathon/src/api/routes.py`. Add `from collections import deque` to the imports (alphabetical order):
 
 ```python
 from collections import deque
@@ -402,7 +402,7 @@ No new tests — UI wiring covered by the existing 2 import-smoke tests. Fronten
 
 ### Step 1: Locate `_render_prediction_card`
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/src/frontend/app.py`. Find `_render_prediction_card(result)`. The function currently renders (in order): label badge → confidence progress → calibration caption → SHAP section. Drift goes between calibration and SHAP.
+- [ ] Open `~/Desktop/hackathon/src/frontend/app.py`. Find `_render_prediction_card(result)`. The function currently renders (in order): label badge → confidence progress → calibration caption → SHAP section. Drift goes between calibration and SHAP.
 
 ### Step 2: Add the drift line block
 
@@ -507,7 +507,7 @@ EOF
 
 ### Step 1: Add `ModelProvenance` schema
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/src/api/schemas.py`. Append (above `BBBPredictResponse` so the type is in scope when referenced):
+- [ ] Open `~/Desktop/hackathon/src/api/schemas.py`. Append (above `BBBPredictResponse` so the type is in scope when referenced):
 
 Find the line `class BBBPredictResponse(BaseModel):` and add this class IMMEDIATELY ABOVE it:
 
@@ -531,7 +531,7 @@ class ModelProvenance(BaseModel):
 
 ### Step 2: Write the failing test (RED)
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/tests/api/test_routes.py`. Inside `TestBBBPredictRoute`, append:
+- [ ] Open `~/Desktop/hackathon/tests/api/test_routes.py`. Inside `TestBBBPredictRoute`, append:
 
 ```python
     def test_predict_response_includes_provenance(self, _set_bbb_model_path):
@@ -565,7 +565,7 @@ Expected: **FAIL** — `assert "provenance" in body` fails because no route popu
 
 ### Step 4: Implement provenance lookup + cache (GREEN)
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/src/api/routes.py`. Add the schema import:
+- [ ] Open `~/Desktop/hackathon/src/api/routes.py`. Add the schema import:
 
 ```python
 from src.api.schemas import (
@@ -672,7 +672,7 @@ Expected: **PASS**.
 
 ### Step 6: Render badge in Streamlit decision card
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/src/frontend/app.py`. In `_render_prediction_card`, immediately after the line `st.session_state["last_bbb_prediction"] = result` (added in T1C Step 3) and BEFORE the existing label badge, add:
+- [ ] Open `~/Desktop/hackathon/src/frontend/app.py`. In `_render_prediction_card`, immediately after the line `st.session_state["last_bbb_prediction"] = result` (added in T1C Step 3) and BEFORE the existing label badge, add:
 
 ```python
     provenance = result.get("provenance")
@@ -752,7 +752,7 @@ EOF
 
 ### Step 1: Add the new pip dep + install
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/requirements.txt`. Add `openai==1.51.0` in the appropriate alphabetical position (after `nibabel==…` if alphabetical, or at the end if grouped). To match existing style: scan the file with `head` first; if no clear ordering, append at the end with a comment:
+- [ ] Open `~/Desktop/hackathon/requirements.txt`. Add `openai==1.51.0` in the appropriate alphabetical position (after `nibabel==…` if alphabetical, or at the end if grouped). To match existing style: scan the file with `head` first; if no clear ordering, append at the end with a comment:
 
 Append:
 ```
@@ -775,7 +775,7 @@ Expected: `pip check` reports no incompatibilities. If a conflict appears (e.g. 
 mkdir -p src/llm tests/llm
 ```
 
-- [ ] Create `/Users/mertgungor/Desktop/hackathon/src/llm/__init__.py` with this exact content:
+- [ ] Create `~/Desktop/hackathon/src/llm/__init__.py` with this exact content:
 
 ```python
 """LLM-backed natural-language explainers (Day 7).
@@ -790,12 +790,12 @@ from src.llm.explainer import ExplainPayload, ExplainResult, explain  # noqa: F4
 
 ### Step 3: Write the 4 failing tests (RED)
 
-- [ ] Create `/Users/mertgungor/Desktop/hackathon/tests/llm/__init__.py` (empty):
+- [ ] Create `~/Desktop/hackathon/tests/llm/__init__.py` (empty):
 
 ```python
 ```
 
-- [ ] Create `/Users/mertgungor/Desktop/hackathon/tests/llm/test_explainer.py` with this exact content:
+- [ ] Create `~/Desktop/hackathon/tests/llm/test_explainer.py` with this exact content:
 
 ```python
 """Tests for src.llm.explainer.
@@ -881,7 +881,7 @@ Expected: 4 errors / fails — `ModuleNotFoundError: No module named 'src.llm.ex
 
 ### Step 5: Implement `src/llm/explainer.py` (GREEN)
 
-- [ ] Create `/Users/mertgungor/Desktop/hackathon/src/llm/explainer.py` with this exact content:
+- [ ] Create `~/Desktop/hackathon/src/llm/explainer.py` with this exact content:
 
 ```python
 """Natural-language rationale for a single BBB prediction.
@@ -1170,13 +1170,13 @@ EOF
 - [ ] Find where `router` and `predict_router` are mounted on the FastAPI app:
 
 ```bash
-grep -rn "include_router" /Users/mertgungor/Desktop/hackathon/src/
+grep -rn "include_router" ~/Desktop/hackathon/src/
 ```
 The output will point to a `main.py` or similar (likely `src/api/main.py`). Note the file path; we'll add `app.include_router(explain_router)` there.
 
 ### Step 2: Add `BBBExplainRequest` and `BBBExplainResponse` schemas
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/src/api/schemas.py`. Append at the bottom of the file:
+- [ ] Open `~/Desktop/hackathon/src/api/schemas.py`. Append at the bottom of the file:
 
 ```python
 class BBBExplainRequest(BaseModel):
@@ -1209,7 +1209,7 @@ class BBBExplainResponse(BaseModel):
 
 ### Step 3: Write the failing test (RED)
 
-- [ ] In `/Users/mertgungor/Desktop/hackathon/tests/api/test_routes.py`, append at the very bottom (after `TestMRIDiagnosticsRoute`):
+- [ ] In `~/Desktop/hackathon/tests/api/test_routes.py`, append at the very bottom (after `TestMRIDiagnosticsRoute`):
 
 ```python
 class TestExplainBBBRoute:
@@ -1254,7 +1254,7 @@ Expected: **FAIL with 404 Not Found** — `/explain/bbb` doesn't exist yet.
 
 ### Step 5: Add the route + schema imports + router registration (GREEN)
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/src/api/routes.py`. Add the new schemas to the import block (alphabetical):
+- [ ] Open `~/Desktop/hackathon/src/api/routes.py`. Add the new schemas to the import block (alphabetical):
 
 ```python
 from src.api.schemas import (
@@ -1392,7 +1392,7 @@ No new tests — covered by the 2 existing import-smoke tests.
 
 ### Step 1: Locate the tab assembly
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/src/frontend/app.py`. Find the `main()` function. The current tabs are likely created via something like:
+- [ ] Open `~/Desktop/hackathon/src/frontend/app.py`. Find the `main()` function. The current tabs are likely created via something like:
 
 ```python
 tab_bbb, tab_eeg, tab_mri = st.tabs(["BBB", "EEG", "MRI"])
@@ -1573,7 +1573,7 @@ EOF
 
 ### Step 1: AGENTS.md — append §10 and §11
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/AGENTS.md`. Confirm the last section is currently §9 (Demo Features). Append at the end:
+- [ ] Open `~/Desktop/hackathon/AGENTS.md`. Confirm the last section is currently §9 (Demo Features). Append at the end:
 
 ```markdown
 ## 10. Drift Surface (Day 7)
@@ -1610,7 +1610,7 @@ failure mode degrades to template + WARNING log + `source="template"`.
 
 ### Step 2: README.md — add Day 7 row + curl recipe
 
-- [ ] Open `/Users/mertgungor/Desktop/hackathon/README.md`. Find the day-by-day status table from Day 6 (it should have a row like `| Day 6 — Final Polish & Demo Features ... | ✅ Shipped — 165 tests green |`). Append a new row immediately below it:
+- [ ] Open `~/Desktop/hackathon/README.md`. Find the day-by-day status table from Day 6 (it should have a row like `| Day 6 — Final Polish & Demo Features ... | ✅ Shipped — 165 tests green |`). Append a new row immediately below it:
 
 ```markdown
 | Day 7 — Final 5% (Drift, Traceability & Agents) | ✅ Shipped — 175 tests green |

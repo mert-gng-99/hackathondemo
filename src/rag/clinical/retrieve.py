@@ -12,7 +12,7 @@ from src.rag.clinical.types import ClinicalEvidence, ClinicalRetrievalResult
 
 logger = get_logger(__name__)
 
-# Mirrors the table in /Users/mertgungor/Downloads/rag/rag.py so the same
+# Mirrors the table in ~/Downloads/rag/rag.py so the same
 # Turkish keyword set produces the same expansion in both pipelines.
 _QUERY_EXPANSIONS: dict[str, str] = {
     "alzheimer": "alzheimer dementia cognitive impairment mild cognitive impairment mci memory",

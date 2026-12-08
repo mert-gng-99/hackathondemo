@@ -62,7 +62,7 @@ joblib==1.4.2
 
 Then run:
 ```
-cd /Users/mertgungor/Desktop/hackathon && source .venv312/bin/activate && pip install shap==0.46.0 joblib==1.4.2
+cd ~/Desktop/hackathon && source .venv312/bin/activate && pip install shap==0.46.0 joblib==1.4.2
 ```
 
 - [ ] **Step 2: Write failing tests**
@@ -172,7 +172,7 @@ class TestPredictWithProba:
 - [ ] **Step 3: Run tests to verify they fail**
 
 ```
-cd /Users/mertgungor/Desktop/hackathon && source .venv312/bin/activate && pytest tests/models/test_bbb_model.py -v
+cd ~/Desktop/hackathon && source .venv312/bin/activate && pytest tests/models/test_bbb_model.py -v
 ```
 Expected: ImportError (`src.models.bbb_model` does not exist).
 
@@ -506,7 +506,7 @@ git commit -m "feat(models): SHAP top-k explainer for BBB predictions"
 
 - [ ] **Step 1: Add schemas**
 
-In `/Users/mertgungor/Desktop/hackathon/src/api/schemas.py`, append at the bottom:
+In `~/Desktop/hackathon/src/api/schemas.py`, append at the bottom:
 
 ```python
 class BBBPredictRequest(BaseModel):
@@ -531,7 +531,7 @@ class BBBPredictResponse(BaseModel):
 
 - [ ] **Step 2: Write failing route tests**
 
-Append to `/Users/mertgungor/Desktop/hackathon/tests/api/test_routes.py`:
+Append to `~/Desktop/hackathon/tests/api/test_routes.py`:
 
 ```python
 class TestBBBPredictRoute:
@@ -618,7 +618,7 @@ Expected: 3 errors — endpoint not mounted.
 
 - [ ] **Step 4: Implement the route**
 
-In `/Users/mertgungor/Desktop/hackathon/src/api/routes.py`, append at the end:
+In `~/Desktop/hackathon/src/api/routes.py`, append at the end:
 
 ```python
 from src.api.schemas import BBBPredictRequest, BBBPredictResponse, FeatureAttribution
@@ -968,7 +968,7 @@ Add to "Where to Look":
 - [ ] **Step 4: DoD smoke run**
 
 ```
-cd /Users/mertgungor/Desktop/hackathon && source .venv312/bin/activate
+cd ~/Desktop/hackathon && source .venv312/bin/activate
 pytest -v 2>&1 | tail -3
 # Expect: 157 passed
 ```

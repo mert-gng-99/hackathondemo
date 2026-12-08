@@ -51,7 +51,7 @@ README.md                            # MODIFY — Task 4
 
 - [ ] **Step 1: Replace the bare `text_input` in `_render_bbb_tab` with a robustness-aware input flow**
 
-In `/Users/mertgungor/Desktop/hackathon/src/frontend/app.py`, find `_render_bbb_tab()` (search for the existing `smiles = st.text_input("SMILES string", ...)` call) and replace the input section (the `st.text_input` + `st.slider` + `st.button` block) with this:
+In `~/Desktop/hackathon/src/frontend/app.py`, find `_render_bbb_tab()` (search for the existing `smiles = st.text_input("SMILES string", ...)` call) and replace the input section (the `st.text_input` + `st.slider` + `st.button` block) with this:
 
 ```python
     EDGE_CASES = {
@@ -150,7 +150,7 @@ In `/Users/mertgungor/Desktop/hackathon/src/frontend/app.py`, find `_render_bbb_
 - [ ] **Step 2: Run the existing frontend smoke tests to confirm import still works**
 
 ```
-cd /Users/mertgungor/Desktop/hackathon && source .venv312/bin/activate && pytest tests/frontend/ -v
+cd ~/Desktop/hackathon && source .venv312/bin/activate && pytest tests/frontend/ -v
 ```
 Expected: 2 passed (the import-smoke tests still verify the module loads).
 

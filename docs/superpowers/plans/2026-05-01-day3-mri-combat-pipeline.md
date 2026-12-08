@@ -72,7 +72,7 @@ Per-volume feature vector layout: `n_roi * len(ROI_STATS)` floats, where `n_roi 
 
 - [ ] **Step 1: Write the fixture-builder script**
 
-Create `/Users/mertgungor/Desktop/hackathon/tests/fixtures/build_mri_fixture.py`:
+Create `~/Desktop/hackathon/tests/fixtures/build_mri_fixture.py`:
 ```python
 """Generate deterministic synthetic MRI fixtures for the Day-3 pipeline tests.
 
@@ -156,7 +156,7 @@ if __name__ == "__main__":
 - [ ] **Step 2: Run the script to generate the artifacts**
 
 ```bash
-cd /Users/mertgungor/Desktop/hackathon
+cd ~/Desktop/hackathon
 source .venv312/bin/activate
 python tests/fixtures/build_mri_fixture.py
 ```
@@ -217,7 +217,7 @@ git commit -m "test(mri): add deterministic synthetic NIfTI fixture (6 subjects 
 
 - [ ] **Step 1: Write the failing tests**
 
-Create `/Users/mertgungor/Desktop/hackathon/tests/pipelines/test_mri_pipeline.py`:
+Create `~/Desktop/hackathon/tests/pipelines/test_mri_pipeline.py`:
 ```python
 """Unit + integration tests for the MRI ComBat pipeline."""
 from __future__ import annotations
@@ -271,7 +271,7 @@ class TestIsValidVolume:
 - [ ] **Step 2: Run tests; they MUST fail**
 
 ```bash
-cd /Users/mertgungor/Desktop/hackathon
+cd ~/Desktop/hackathon
 source .venv312/bin/activate
 pytest tests/pipelines/test_mri_pipeline.py -v
 ```
@@ -279,7 +279,7 @@ Expected: collection failure with `ModuleNotFoundError: No module named 'src.pip
 
 - [ ] **Step 3: Implement the module**
 
-Create `/Users/mertgungor/Desktop/hackathon/src/pipelines/mri_pipeline.py`:
+Create `~/Desktop/hackathon/src/pipelines/mri_pipeline.py`:
 ```python
 """MRI (magnetic resonance imaging) pipeline.
 
@@ -1227,7 +1227,7 @@ git commit -m "docs: mark MRI pipeline shipped; add Day-3 smoke run + function r
 - [ ] **Step 1: Full test suite green**
 
 ```bash
-cd /Users/mertgungor/Desktop/hackathon
+cd ~/Desktop/hackathon
 source .venv312/bin/activate
 pytest -v --tb=short
 ```

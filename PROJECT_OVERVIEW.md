@@ -716,4 +716,4 @@ NeuroBridge Enterprise hackathon'un sloganına ("**Stop Building Ideas. Start Bu
 
 Şampiyonluğa oynuyoruz.
 
-— *Mert Gungor + Claude Code (Subagent-Driven Development)*
+— *Mert + Claude Code (Subagent-Driven Development)*

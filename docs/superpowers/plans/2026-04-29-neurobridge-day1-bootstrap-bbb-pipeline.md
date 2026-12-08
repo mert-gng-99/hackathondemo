@@ -57,7 +57,7 @@ Files created in this plan:
 
 Run:
 ```bash
-cd /Users/mertgungor/Desktop/hackathon
+cd ~/Desktop/hackathon
 mkdir -p data/raw data/processed \
          src/core src/pipelines src/api \
          tests/core tests/pipelines tests/fixtures
@@ -119,7 +119,7 @@ addopts = -v --tb=short
 
 Run:
 ```bash
-cd /Users/mertgungor/Desktop/hackathon
+cd ~/Desktop/hackathon
 git init -b main
 git add .gitignore pytest.ini data/ src/ tests/
 git commit -m "chore: bootstrap NeuroBridge project skeleton"

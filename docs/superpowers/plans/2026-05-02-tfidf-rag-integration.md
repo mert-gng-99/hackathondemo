@@ -12,7 +12,7 @@
 
 ## Prerequisite (controller blocker)
 
-The corpus and index live at `/Users/mertgungor/Downloads/rag/`. Before any task starts:
+The corpus and index live at `~/Downloads/rag/`. Before any task starts:
 
 1. **Source PDFs.** Copy `Downloads/rag/HACKATHON/*.pdf` to `data/external_rag/clinical_pdfs/` in this repo. **Do NOT commit the PDFs to git** — they are external research papers, possibly copyrighted, and large (~33 MB total). Add `data/external_rag/` to `.gitignore` if not already covered (the existing repo gitignores `data/processed/` — check that this also covers `data/external_rag/`).
 
@@ -333,7 +333,7 @@ from src.rag.clinical.types import ClinicalEvidence, ClinicalRetrievalResult
 
 logger = get_logger(__name__)
 
-# Mirrors the table in /Users/mertgungor/Downloads/rag/rag.py so the same
+# Mirrors the table in ~/Downloads/rag/rag.py so the same
 # Turkish keyword set produces the same expansion in both pipelines.
 _QUERY_EXPANSIONS: dict[str, str] = {
     "alzheimer": "alzheimer dementia cognitive impairment mild cognitive impairment mci memory",

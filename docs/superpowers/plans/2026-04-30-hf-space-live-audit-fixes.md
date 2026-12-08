@@ -562,7 +562,7 @@ Visit https://huggingface.co/settings/tokens → "New token" → role "Write" �
 - [ ] **Step 2: User pushes**
 
 ```bash
-cd /Users/mertgungor/Desktop/hackathon
+cd ~/Desktop/hackathon
 git push hf main
 ```
 
